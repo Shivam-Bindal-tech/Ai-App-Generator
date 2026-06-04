@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Tailwind v4 theme configurations */
+@theme {
+  --animate-fade-in: fade-in 0.2s ease-out;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
+:root {
+  --background: #0f172a; /* Slate 900 for dark base */
+  --foreground: #f8fafc; /* Slate 50 */
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar style rules */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Responsive Grid Engine styles */
+.responsive-grid {
+  display: grid;
+  width: 100%;
+  /* Mobile: default to 1 column and stack children */
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.responsive-grid-child {
+  grid-column: span 1 / span 1;
+  grid-row: auto;
+}
+
+@media (min-width: 640px) {
+  /* Tablet: maximum of 2 columns */
+  .responsive-grid {
+    grid-template-columns: repeat(min(var(--grid-cols, 1), 2), minmax(0, 1fr));
+  }
+  .responsive-grid-child {
+    grid-column: span min(var(--col-span, 1), 2) / span min(var(--col-span, 1), 2);
+  }
+}
+
+@media (min-width: 768px) {
+  /* Large Tablet: maximum of 4 columns */
+  .responsive-grid {
+    grid-template-columns: repeat(min(var(--grid-cols, 1), 4), minmax(0, 1fr));
+  }
+  .responsive-grid-child {
+    grid-column: span min(var(--col-span, 1), 4) / span min(var(--col-span, 1), 4);
+    grid-row: span var(--row-span, 1) / span var(--row-span, 1);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: full grid layout */
+  .responsive-grid {
+    grid-template-columns: repeat(var(--grid-cols, 1), minmax(0, 1fr));
+  }
+  .responsive-grid-child {
+    grid-column: span var(--col-span, 1) / span var(--col-span, 1);
+    grid-row: span var(--row-span, 1) / span var(--row-span, 1);
+  }
+}
+
+/* Focus outline helpers */
+.focus-ring-standard:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
 }
